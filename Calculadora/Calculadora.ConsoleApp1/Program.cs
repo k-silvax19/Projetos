@@ -11,58 +11,100 @@ while (deveContinuar == true)
     Console.WriteLine("Digite 2 - Subtração");
     Console.WriteLine("Digite 3 - Multiplicação");
     Console.WriteLine("Digite 4 - Divisão");
+    Console.WriteLine("Digite 5 - Tabuada ");
+    Console.WriteLine("Digite S - Para Sair");
     
-    Console.ReadLine ();
-
+    Console.WriteLine();
+ 
     Console.Write("Digite uma opção válida: ");
-    string operacaoSelecionada = Console.ReadLine();
+    string? operacaoSelecionada = Console.ReadLine();
+
+    if (operacaoSelecionada == "S" || operacaoSelecionada == "s")
+    {
+        deveContinuar = false;
+
+        continue;
+    }
+
+
+    if (operacaoSelecionada == "5")
+    {
+        Console.WriteLine ("Digite o numero que deseja gerar a tabuada: ");
+
+
+        int numeroTabuada = Convert.ToInt32(Console.ReadLine());
+
+        for (int contador = 1; contador <=10; contador = contador + 1)
+        {
+            int resultadoTabuada = numeroTabuada * contador;
+            
+            string linhaTabuada = numeroTabuada + " x " + contador + " = " + resultadoTabuada;
+
+            Console.WriteLine(linhaTabuada);
+
+        }
+
+        Console.ReadLine();
+
+        continue;
+    }
 
     Console.WriteLine("Digite o primeiro número:");
-    string strnumero1 = Console.ReadLine();
+    string? strnumero1 = Console.ReadLine();
 
     Console.WriteLine("Digite o segundo número:");
-    string strnumero2 = Console.ReadLine();
+    string? strnumero2 = Console.ReadLine();
 
-    int numero1 = Convert.ToInt32(strnumero1);
-    int numero2 = Convert.ToInt32(strnumero2);
+    Console.WriteLine();
 
-    int resultado = 0;
+    Console.WriteLine("o primeiro numero digitado foi: " + strnumero1);
+    Console.WriteLine("o segundo numero digitado foi: " + strnumero2);
 
-    if (operacaoSelecionada == "1")
+    Console.WriteLine();
+
+    bool numero1vazio = String.IsNullOrEmpty(strnumero1);
+    bool numero2vazio = String.IsNullOrEmpty(strnumero2);
+
+    if (numero1vazio == true || numero2vazio == true)
     {
+        Console.WriteLine("digite um numero valido");
+        Console.ReadLine();
+
+        continue;
+    }
+
+    decimal numero1 = Convert.ToDecimal(strnumero1);
+    decimal numero2 = Convert.ToDecimal(strnumero2);
+
+    decimal resultado = 0;
+
+    switch (operacaoSelecionada)
+    {
+        case "1": 
         resultado = numero1 + numero2;
         Console.WriteLine("O resultado da soma é: " + resultado);
-    }
-    else if (operacaoSelecionada == "2")
-    {
+        break;
+
+        case "2": 
         resultado = numero1 - numero2;
         Console.WriteLine("O resultado da subtração é: " + resultado);
-    }
-    else if (operacaoSelecionada == "3")
-    {
+        break;
+
+        case "3": 
         resultado = numero1 * numero2;
         Console.WriteLine("O resultado da multiplicação é: " + resultado);
-    }
-    else if (operacaoSelecionada == "4")
-    {
-        if (numero2 == 0)
-        {
-            Console.WriteLine("Não é possível dividir por zero");
-        }
-        else
-        {
-            resultado = numero1 / numero2;
-            Console.WriteLine("O resultado da divisão é: " + resultado);
-        }
-    }
-    else
-    {
-        Console.WriteLine("Operação inválida!");
-    }
+        break;
 
+        case "4": 
+        resultado = numero1 / numero2;
+        Console.WriteLine("O resultado da divisão é: " + resultado);
+        break;
+
+    }
+    
     Console.WriteLine(" Deseja continuar? (s/N)");
     string resposta = Console.ReadLine();
-    if (resposta == "N")
+    if (resposta == "N" || resposta == "n")
     {
         deveContinuar = false;
     }
