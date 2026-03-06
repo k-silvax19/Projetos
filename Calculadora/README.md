@@ -1,4 +1,4 @@
-![](./.Docs/Calculadora.gif)
+![](./Docs/Calculadora.gif)
 
 # Calculadora 2026 - Kauan Silva
 
