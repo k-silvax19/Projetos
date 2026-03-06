@@ -1,4 +1,7 @@
-﻿bool deveContinuar = true;
+﻿string [] historicodeOperacoes = new string [100];
+int contadorOperacoes = 0;
+
+bool deveContinuar = true;
 
 while (deveContinuar == true)
 {
@@ -12,6 +15,7 @@ while (deveContinuar == true)
     Console.WriteLine("Digite 3 - Multiplicação");
     Console.WriteLine("Digite 4 - Divisão");
     Console.WriteLine("Digite 5 - Tabuada ");
+    Console.WriteLine("Digite 6 - Historico de Operações");
     Console.WriteLine("Digite S - Para Sair");
     
     Console.WriteLine();
@@ -24,6 +28,19 @@ while (deveContinuar == true)
         deveContinuar = false;
 
         continue;
+    }
+
+    else if (operacaoSelecionada == "6")
+    {
+        Console.WriteLine("Historico de Operações");
+    
+     for (int contador = 0; contador < contadorOperacoes; contador++)
+        {
+            Console.WriteLine(historicodeOperacoes[contador]);
+
+        }
+
+        Console.ReadLine();
     }
 
 
@@ -78,34 +95,51 @@ while (deveContinuar == true)
 
     decimal resultado = 0;
 
+    string textoOperacao;
+
     switch (operacaoSelecionada)
     {
-        case "1": 
-        resultado = numero1 + numero2;
-        Console.WriteLine("O resultado da soma é: " + resultado);
-        break;
+       case "1":
+            resultado = numero1 + numero2;
+            textoOperacao = $"{numero1} + {numero2} = {resultado}";
+            break;
 
-        case "2": 
-        resultado = numero1 - numero2;
-        Console.WriteLine("O resultado da subtração é: " + resultado);
-        break;
+        case "2":
+            resultado = numero1 - numero2;
+            textoOperacao = $"{numero1} - {numero2} = {resultado}";
+            break;
 
-        case "3": 
-        resultado = numero1 * numero2;
-        Console.WriteLine("O resultado da multiplicação é: " + resultado);
-        break;
+        case "3":
+            resultado = numero1 * numero2;
+            textoOperacao = $"{numero1} * {numero2} = {resultado}";
+            break;
 
-        case "4": 
-        resultado = numero1 / numero2;
-        Console.WriteLine("O resultado da divisão é: " + resultado);
-        break;
+        case "4":
+            if (numero2 == 0)
+            {
+                Console.WriteLine("Não é possível fazer uma divisão por zero. Tente novamente.");
 
-    }
-    
-    Console.WriteLine(" Deseja continuar? (s/N)");
-    string resposta = Console.ReadLine();
-    if (resposta == "N" || resposta == "n")
+                Console.ReadLine();
+                continue;
+            }
+
+            resultado = numero1 / numero2;
+            textoOperacao = $"{numero1} / {numero2} = {resultado}";
+            break;
+
+        default:
+            Console.WriteLine("Opção inválida. Digite uma opção válida.");
+            Console.ReadLine();
+            continue;
+        }
+
+     if (contadorOperacoes < historicodeOperacoes.Length)
     {
-        deveContinuar = false;
+        historicodeOperacoes[contadorOperacoes] = textoOperacao;
+        
+        contadorOperacoes = contadorOperacoes + 1;
     }
-}
+
+        Console.WriteLine("A operação dos dois números resulta em: " + resultado);
+        Console.ReadLine();
+    }
